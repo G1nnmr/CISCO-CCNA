@@ -7,7 +7,6 @@ Every notes and labs in this repository is sourced from varied training material
 
 ---
 
-
 ## Table of Contents
 1. [Network Fundamentals & Core Devices](#1-network-fundamentals--core-devices)
 2. [Physical Infrastructure, Cabling & PoE](#2-physical-infrastructure-cabling--poe)
@@ -200,12 +199,12 @@ Every notes and labs in this repository is sourced from varied training material
   * **Running vs. Startup Config:** `running-config` is active right now; `startup-config` is saved in NVRAM for reboots.
   * **Core CLI Commands:**
     ```cisco
-    show running-config              ! Active configuration (alias: show run)
-    show startup-config              ! Saved configuration
-    show ip interface brief          ! Quick interface IP & up/down summary
-    copy running-config startup-config   ! Save config (alias: wr)
-    erase startup-config             ! Reset saved config (alias: write erase)
-    reload                           ! Reboot device (choose 'no' if prompted to save)
+    show running-config                 ! Active configuration (alias: show run)
+    show startup-config                 ! Saved configuration
+    show ip interface brief             ! Quick interface IP & up/down summary
+    copy running-config startup-config  ! Save config (alias: wr)
+    erase startup-config                ! Reset saved config (alias: write erase)
+    reload                              ! Reboot device (choose 'no' if prompted to save)
     ```
 
 ### How Switches Learn & Tracing Devices (CAM Table)
@@ -227,12 +226,14 @@ Every notes and labs in this repository is sourced from varied training material
   * Use `interface range` for repeatable templates, add clear descriptions, and **keep ports `shutdown`** until IP/description/security settings are complete.
   * Assign management IPs intentionally (e.g., `.1` gateway, `.2`/`.3` switches).
 
+
 ### Basic Interface Counters
 * **Main Idea:** `show interface <int>` reveals the physical and logical health story of a link.
 * **Purpose:** Separates physical layer faults (bad cables/interference) from configuration problems.
 * **Key Takeaways:**
   * Start with `show ip interface brief`, then inspect `show interface gigabit 0/0` (or `show interface status`).
   * Key indicators to watch: MAC address, state, speed, duplex, load, traffic rates, input/output errors, **CRCs (Cyclic Redundancy Check)**, **FCS (Frame Check Sequence)**, collisions, and late collisions. Rising CRC/FCS errors usually point to a **physical issue**.
+
 
 ### Securing Unused Switch Ports (Basics)
 * **Main Idea:** Open switch ports are invitations unless intentionally disabled.
@@ -257,11 +258,13 @@ Every notes and labs in this repository is sourced from varied training material
     ```
   * **Dynamic Routing (EIGRP):** Routers in the same AS/group (`router eigrp 1`) form neighbors and share routes automatically. Only run EIGRP where routers should form neighbors.
 
+
 ### Documenting the Routed Network
 * **Main Idea:** Maintain an accurate asset inventory spreadsheet of routed gear.
 * **Purpose:** Speeds up troubleshooting, upgrades, and audits.
 * **Key Takeaways:**
   * Track: device name, model, serial number, interface, MAC address, IP address, purchase date, in-service date, warranty, and firmware version.
+
 
 ### NAT (Network Address Translation)
 * **Main Idea:** Translates private internal IP addresses to public addresses so traffic can traverse the internet and return.
@@ -278,6 +281,7 @@ Every notes and labs in this repository is sourced from varied training material
     * **NAT Overload (PAT):** Many-to-one mapping tracking **port numbers** (most common; can use a pool or directly overload the ISP interface).
   * **Packet Tracer Tip:** Use a router as the ISP (with Loopbacks like `1.1.1.1` / `8.8.8.8`) instead of the magic Cloud object.
   * **Troubleshooting order:** (1) Check static mapping / ACL / pool & interface roles, (2) Can inside host reach gateway? (3) Can router reach next hop?
+
 
 ### Subnetting, Binary & VLSM
 * **Main Idea:** Dividing large IP networks into right-sized segments.
@@ -308,6 +312,11 @@ Every notes and labs in this repository is sourced from varied training material
      switchport access vlan 20
     ```
 
+### Link Layer Discovery Protocol (LLDP)
+* **Main Idea:** Industry-standard, multi-vendor neighbor discovery protocol.
+* **Purpose:** Lets directly connected devices share identity, capabilities, VLAN details, and PoE power needs across mixed-vendor networks.
+
+
 ### Inter-VLAN Routing (Router-on-a-Stick)
 * **Main Idea:** Routes traffic between separate VLANs using one physical router interface split into virtual **subinterfaces**.
 * **Purpose:** Allows isolated VLANs to communicate securely through a Layer 3 gateway.
@@ -315,11 +324,13 @@ Every notes and labs in this repository is sourced from varied training material
   * Each subinterface uses **802.1Q encapsulation** tied to a VLAN ID and gets an IP that serves as that VLAN's default gateway.
   * The connected switch port **must** be configured as a trunk.
 
+
 ### Avoiding DTP & VTP
 * **Main Idea:** **DTP** negotiates trunk links (`auto` / `desirable`); **VTP** replicates VLAN databases across switches (`Server`, `Client`, `Transparent`).
 * **Purpose:** Understanding them helps prevent accidental trunks or wiped VLAN databases.
 * **Key Takeaways:**
   * **Best Practice:** Disable DTP (`switchport nonegotiate` + manual port mode) and set VTP to **`vtp mode transparent`** unless explicitly required.
+
 
 ### Spanning Tree Protocol (STP / PVST+ / RSTP / MST)
 * **Main Idea:** Loop-prevention protocol that detects redundant switch paths and blocks extra ports to stop broadcast storms.
@@ -334,12 +345,14 @@ Every notes and labs in this repository is sourced from varied training material
   * **Classic STP States (~50 sec recovery):** Blocking (20s) → Listening (15s) → Learning (15s) → Forwarding.
   * **Three Flavors:** Classic STP (slow), **Rapid PVST+** (fast, Cisco production standard: `spanning-tree mode rapid-pvst`), and **MST** (large-scale).
 
+
 ### PortFast & BPDU Guard
 * **Main Idea:** Companion features enabled on access ports connected to end devices.
 * **Purpose:** Speeds up client connectivity while blocking rogue switches.
 * **Key Takeaways:**
   * **PortFast:** Skips listening/learning states so endpoints get network/DHCP access immediately (`spanning-tree portfast` or `spanning-tree portfast default`).
   * **BPDU Guard:** Immediately puts a port into **`err-disabled`** if it receives a BPDU (`spanning-tree bpduguard enable`). Recover with `shutdown` then `no shutdown`.
+
 
 ### EtherChannel (Link Aggregation / LAG)
 * **Main Idea:** Bundles multiple physical links between the same pair of switches into one logical `Port-Channel`.
@@ -366,6 +379,7 @@ Every notes and labs in this repository is sourced from varied training material
   * **Link State:** Learns by building a full map (faster convergence, more resources—e.g., **OSPF**).
   * **Path Vector:** Scales massive policy-based routing (**BGP**).
 
+
 ### Administrative Distance (Lower Wins!)
 
 | Route Source | Administrative Distance |
@@ -374,6 +388,7 @@ Every notes and labs in this repository is sourced from varied training material
 | **Static Route** | `1` |
 | **OSPF** | `110` |
 | **RIP** | `120` |
+
 
 ### OSPF Basics, Troubleshooting & Scaling
 * **Main Idea:** Open-standard link-state IGP that forms neighbor relationships and shares LSAs to map the network.
@@ -411,6 +426,7 @@ Every notes and labs in this repository is sourced from varied training material
   * **Single Host Match:** `host 10.x.x.x` equals `10.x.x.x 0.0.0.0`.
   * **Extended ACL Mental Model:** Choose **protocol → source → destination → port/ICMP type**.
 
+
 | Protocol | Port / Type | Protocol | Port / Type |
 | :--- | :--- | :--- | :--- |
 | **FTP** | TCP `21` | **HTTP** | TCP `80` |
@@ -418,6 +434,7 @@ Every notes and labs in this repository is sourced from varied training material
 | **Telnet** | TCP `23` | **IMAP** | TCP `143` |
 | **SMTP** | TCP `25` | **HTTPS** | TCP `443` |
 | **DNS** | UDP `53` | **Ping** | ICMP Echo |
+
 
 ### CIA Triad, Risk & Security Threats
 * **Main Idea:** Security balances **Confidentiality** (private), **Integrity** (accurate/trustworthy), and **Availability** (accessible when needed).
@@ -438,6 +455,3 @@ Every notes and labs in this repository is sourced from varied training material
   * **DHCP Snooping:** Only allows DHCP offers on explicitly **trusted ports** (`ip dhcp snooping` globally + per-VLAN). Think: *Where is my real DHCP server, and which path do offers take?*
   * **DAI (Dynamic ARP Inspection):** Inspects ARP messages using DHCP snooping bindings to block spoofed ARP packets. Enable DHCP snooping first, enable DAI for target VLANs, and trust uplink interfaces.
 
-### Link Layer Discovery Protocol (LLDP)
-* **Main Idea:** Industry-standard, multi-vendor neighbor discovery protocol.
-* **Purpose:** Lets directly connected devices share identity, capabilities, VLAN details, and PoE power needs across mixed-vendor networks.
