@@ -1,6 +1,6 @@
 # Cisco CCNA Course Notes: From Network Fundamentals to Layer 2 Security
 
-> A practical, hands-on documentary of my Cisco CCNA learning journey—distilling core networking concepts, physical infrastructure, Cisco IOS CLI workflows, routing, switching, and Layer 2 security into clear, scannable takeaways.
+> A practical, hands-on documentary of my Cisco CCNA learning journey mainly core networking concepts, physical infrastructure, Cisco IOS CLI workflows, routing, switching, and Layer 2 security into clear, scannable takeaways.
 
 ---
 
