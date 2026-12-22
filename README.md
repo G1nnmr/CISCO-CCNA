@@ -312,11 +312,6 @@ Every notes and labs in this repository is sourced from varied training material
      switchport access vlan 20
     ```
 
-### Link Layer Discovery Protocol (LLDP)
-* **Main Idea:** Industry-standard, multi-vendor neighbor discovery protocol.
-* **Purpose:** Lets directly connected devices share identity, capabilities, VLAN details, and PoE power needs across mixed-vendor networks.
-
-
 ### Inter-VLAN Routing (Router-on-a-Stick)
 * **Main Idea:** Routes traffic between separate VLANs using one physical router interface split into virtual **subinterfaces**.
 * **Purpose:** Allows isolated VLANs to communicate securely through a Layer 3 gateway.
@@ -425,7 +420,10 @@ Every notes and labs in this repository is sourced from varied training material
   * Prefer **named ACLs** (`ip access-list standard <NAME>`) and sequence numbers for readability.
   * **Single Host Match:** `host 10.x.x.x` equals `10.x.x.x 0.0.0.0`.
   * **Extended ACL Mental Model:** Choose **protocol → source → destination → port/ICMP type**.
-
+    
+### Link Layer Discovery Protocol (LLDP)
+* **Main Idea:** Industry-standard, multi-vendor neighbor discovery protocol.
+* **Purpose:** Lets directly connected devices share identity, capabilities, VLAN details, and PoE power needs across mixed-vendor networks.
 
 | Protocol | Port / Type | Protocol | Port / Type |
 | :--- | :--- | :--- | :--- |
