@@ -5,22 +5,36 @@ A practical, hands-on documentary of my Cisco CCNA learning journey—distilling
 
 Every lab in this repository is sourced from varied training materials, enterprise scenarios, and self-built topologies to expose me to different network designs and failure modes.
 
-# Table of Contents
+---
 
-**#01** Network Fundamentals & Core Devices
-**#02** Physical Infrastructure, Cabling & PoE
-**#03** Models, Design & Planning
-**#04** Cisco IOS Basics & Switch Foundations
-**#05** IP Addressing, Routing & NAT
-**#06** Advanced Switching
-**#07** Dynamic Routing & FHRPs
-**#08** Network Security & Discovery
+## Repository Structure
 
-## Topics & Labs
-
-| # | Topic | Link | 
-| :--- | :--- | :--- | :--- |
-| **#01** | Switching, 802.1Q Trunking & Router-on-a-Stick | [`labs/01-vlan-trunking-roas.md`](./labs/01-vlan-trunking-roas.md) | |
-| **#02** | Single-Area OSPF (`Area 0`) & Routing Verification | [`labs/02-ospf-single-area.md`](./labs/02-ospf-single-area.md) | |
-| **#03** | DHCP Relay (`ip helper-address`) & PAT Overload | [`labs/03-dhcp-relay-pat.md`](./labs/03-dhcp-relay-pat.md) | |
-| **#04** | Standard/Extended ACLs, Port Security & SSH | [`labs/04-acls-port-security.md`](./labs/04-acls-port-security.md) | |
+```text
+CCNA-CISCO/
+├── README.md
+├── notes/
+│   └── ccna-fundamentals-to-security-notes.md
+├── labs/
+│   ├── 01-vlan-trunking-roas.md
+│   ├── 02-ospf-single-area.md
+│   ├── 03-dhcp-relay-pat.md
+│   ├── 04-acls-port-security.md
+│   ├── pkt/
+│   │   ├── 01-vlan-trunking-roas.pkt
+│   │   ├── 02-ospf-single-area.pkt
+│   │   ├── 03-dhcp-relay-pat.pkt
+│   │   └── 04-acls-port-security.pkt
+│   └── screenshots/
+│       ├── 01-topology.png
+│       ├── 01-show-vlan-brief.png
+│       ├── 02-topology.png
+│       ├── 02-show-ip-ospf-neighbor.png
+│       ├── 03-topology.png
+│       ├── 03-show-ip-nat-translations.png
+│       ├── 04-topology.png
+│       └── 04-show-port-security.png
+└── diagrams/
+    ├── 01-vlan-trunking-roas.drawio.png
+    ├── 02-ospf-single-area.drawio.png
+    ├── 03-dhcp-relay-pat.drawio.png
+    └── 04-acls-port-security.drawio.png
